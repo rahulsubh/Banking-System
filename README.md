@@ -87,7 +87,7 @@ sequenceDiagram
     else Any check flags the transfer
         Fraud->>Kafka: Publish verification.required (reason and transaction)
         Kafka-->>Tx: Deliver verification.required
-        Tx->>Tx: Store OTP in Redis (5-minute expiry); mark PENDING_VERIFICATION
+        Tx->>Tx: Store OTP in Redis (5-minute expiry) and mark PENDING_VERIFICATION
         Tx->>Kafka: Publish transaction.otp.generated
         Kafka-->>Notify: Deliver transaction.otp.generated
         Notify->>Notify: Log verification alert
